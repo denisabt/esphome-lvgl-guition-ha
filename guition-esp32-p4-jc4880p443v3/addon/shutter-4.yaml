@@ -1,0 +1,89 @@
+#############################################################################
+#----Страничка управления четырьмя шторами-----------------------------------
+#####################"########################################################
+#  shutter: !include
+#    file: packages/display/shutter4.yaml
+#    vars:
+#      background_shutter: back6
+#      shutter_0: "cover.holl_l_curtain"
+#      shutter_1: "cover.holl_p_curtain"
+#      shutter_2: "cover.holl_l_curtain"
+#      shutter_3: "cover.holl_p_curtain"
+#############################################################################
+
+
+
+#################################################
+#                      #                        #
+#                      #                        #
+#                      #                        #
+#                      #                        #
+#                      #                        #
+#          0           #          1             #
+#                      #                        #
+#                      #                        #
+#                      #                        #
+#                      #                        #
+#################################################
+#                      #                        #
+#                      #                        #
+#                      #                        #
+#                      #                        #
+#                      #                        #
+#          2           #          3             #
+#                      #                        #
+#                      #                        #
+#                      #                        #
+#                      #                        #
+#################################################
+
+
+# substitutions:
+#   up_icon:            "\U0000e91f"
+#   down_icon:          "\U0000e920"
+#   stop_icon:          "\U0000e91c"
+#   shutter_open_icon:  "\U0000e91e"
+#   shutter_close_icon: "\U0000e91d"
+#   shutter_10_icon:    "\U0000e93d"
+#   shutter_20_icon:    "\U0000e93e"
+#   shutter_30_icon:    "\U0000e93f"
+#   shutter_40_icon:    "\U0000e940"
+#   shutter_50_icon:    "\U0000e941"
+#   shutter_60_icon:    "\U0000e93c"
+#   shutter_70_icon:    "\U0000e943"
+#   shutter_80_icon:    "\U0000e944"
+#   shutter_90_icon:    "\U0000e942"
+
+
+# font:
+#   - file: &cover_icon_font "../assets/shutter-icons.ttf"   # "https://github.com/alaltitov/Guition-ESP32-S3-4848S040/blob/dev/src/fonts/icons_v2.ttf"
+#     id: shutter_font_icon
+#     size: 150
+#     bpp: 4
+    
+   
+#   - file: "../assets/shutter-icons.ttf"
+#     id: shutter_font
+#     size: 24
+#     bpp: 4
+   
+
+image:
+  - platform: file
+    file: "../assets/back6.png"
+    type: BINARY
+    id: back_6
+
+
+
+#-------------------------------------------
+# LVGL
+#-------------------------------------------
+lvgl:
+  pages:
+    - id: shutter_page     
+      width: 100%
+      bg_color: 0x000000
+      bg_opa: cover
+      widgets:
+  
