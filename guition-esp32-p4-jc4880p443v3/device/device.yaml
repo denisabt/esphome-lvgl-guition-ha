@@ -107,7 +107,6 @@ number:
 i2c:
   sda: GPIO7
   scl: GPIO8
-  scan: false
   frequency: 100kHz
   # The board has its own pull-ups on this bus.
   sda_pullup_enabled: false
