@@ -88,7 +88,7 @@ light:
     id: display_backlight
     restore_mode: ALWAYS_ON
     default_transition_length: 0s
-    gamma_correct: 1.0th: 250ms
+    gamma_correct: 1.0
 
 number:
   - platform: template
