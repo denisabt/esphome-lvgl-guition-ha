@@ -699,30 +699,6 @@ binary_sensor:
             state:
               checked: !lambda "return x;"
 
-  # Office Evening Scene
-  - platform: homeassistant
-    id: office_scene_evening
-    entity_id: switch.office_evening_stateful_scene
-    trigger_on_initial_state: true
-    on_state:
-      then:
-        lvgl.widget.update:
-          id: office_scene_evening_button
-          state:
-            checked: !lambda return x;
-
-  # Office Dimmed Scene
-  - platform: homeassistant
-    id: office_scene_dimmed
-    entity_id: switch.office_dimmed_stateful_scene
-    trigger_on_initial_state: true
-    on_state:
-      then:
-        lvgl.widget.update:
-          id: office_scene_dimmed_button
-          state:
-            checked: !lambda return x;
-
   
   # # 3d Printer
   # - platform: homeassistant
