@@ -118,6 +118,10 @@ touchscreen:
   - platform: gt911
     id: my_touchscreen
     display: my_display
+    transform:
+      swap_xy: true
+      mirror_x: false
+      mirror_y: false
     on_release:
       then:
         - if:
