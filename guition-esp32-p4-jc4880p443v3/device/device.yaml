@@ -119,7 +119,7 @@ touchscreen:
     id: my_touchscreen
     display: my_display
     transform:
-      swap_xy: true
+      swap_xy: false
       mirror_x: false
       mirror_y: false
     on_release:
