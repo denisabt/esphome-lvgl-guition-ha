@@ -118,7 +118,6 @@ touchscreen:
   - platform: gt911
     id: my_touchscreen
     display: my_display
-    rotation: 90
     transform:
       swap_xy: false
       mirror_x: false
@@ -139,6 +138,8 @@ display:
     model: JC4880P443
     update_interval: 1s
     auto_clear_enabled: false
+    rotation: 90
+
 
 font:
   - file:
