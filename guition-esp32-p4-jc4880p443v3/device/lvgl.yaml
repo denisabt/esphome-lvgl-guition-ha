@@ -9,7 +9,6 @@ lvgl:
       - logger.log: "LVGL is idle"
       - light.turn_off: display_backlight
       - lvgl.pause:
-  rotation: 90
 
   top_layer:
     widgets:
