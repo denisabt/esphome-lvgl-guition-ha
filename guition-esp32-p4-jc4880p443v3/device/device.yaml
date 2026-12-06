@@ -138,8 +138,6 @@ display:
     model: JC4880P443
     update_interval: 1s
     auto_clear_enabled: false
-    rotation: 90
-
 
 font:
   - file:
