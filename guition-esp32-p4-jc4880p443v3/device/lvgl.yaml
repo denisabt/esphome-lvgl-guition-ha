@@ -1882,6 +1882,8 @@ lvgl:
             - image:
                 align: LEFT_MID
                 src: back_6
+                border_color: "0x334455"
+                border_width: 2
             - obj:
                 bg_opa: TRANSP
                 border_opa: TRANSP
@@ -1961,7 +1963,7 @@ lvgl:
                             id: shutter_widget_icon_1
                             text_font: $icon_font
                             align: center
-                            text: $blinds_open
+                            text: "$blinds_open"
                         - label:
                             id: shutter_widget_name_1
                             text_font: label_font
