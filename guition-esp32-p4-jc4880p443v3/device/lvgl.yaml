@@ -47,16 +47,16 @@ lvgl:
                         type: flex
                         flex_flow: row
                         flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "\U000F0004"
-                        text_font: mdi_20
-                    - label:
-                        id: lbl_persons
-                        text: "Persons home: -"
-                        text_font: montserrat_14
-                        width: 80%
-                        long_mode: dot
+                    widgets:
+                      - label:
+                          text: "\U000F0004"
+                          text_font: mdi_20
+                      - label:
+                          id: lbl_persons
+                          text: "Persons home: -"
+                          text_font: montserrat_14
+                          width: 80%
+                          long_mode: dot
               - obj:
                   width: 100%
                   height: size_content
