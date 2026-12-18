@@ -578,1459 +578,1459 @@ lvgl:
                   text_font: montserrat_14
                   width: 100%
                   long_mode: dot
-          - name: "\U000F0335"
-            pad_all: 8
-            #pad_gap: 6
-            layout:
-              type: flex
-              flex_flow: column
-            widgets:
-              - obj:
-                  width: 100%
-                  height: size_content
-                  bg_opa: transp
-                  border_width: 0
-                  pad_all: 0
-                  #pad_gap: 8
-                  layout:
-                    type: flex
-                    flex_flow: row
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "\U000F06B5"
-                        text_font: mdi_20
-                    - label:
-                        id: lbl_hdr_lights
-                        text: "Lights"
-                        text_font: montserrat_20
-                        width: 80%
-                        long_mode: dot
-              - obj:
-                  width: 100%
-                  height: size_content
-                  bg_opa: transp
-                  border_width: 0
-                  pad_all: 0
-                  #pad_gap: 8
-                  layout:
-                    type: flex
-                    flex_flow: row
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "\U000F05A8"
-                        text_font: mdi_20
-                    - label:
-                        id: lbl_illum
-                        text: "Illuminance: -"
-                        text_font: montserrat_14
-                        width: 80%
-                        long_mode: dot
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 6
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "Living Room Floor LED"
-                        text_font: montserrat_14
-                        width: 100%
-                    - slider:
-                        id: sl_light_wled_gledoptolwed32
-                        width: 62%
-                        min_value: 0
-                        max_value: 255
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: light.turn_on
-                                data:
-                                  entity_id: light.wled_gledoptolwed32
-                                  brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_wled_gledoptolwed32)));'
-                    - switch:
-                        id: sw_light_wled_gledoptolwed32
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: light.toggle
-                                data:
-                                  entity_id: light.wled_gledoptolwed32
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 6
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "TV Balken LED"
-                        text_font: montserrat_14
-                        width: 100%
-                    - slider:
-                        id: sl_light_wled_5_tvroom_balken
-                        width: 62%
-                        min_value: 0
-                        max_value: 255
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: light.turn_on
-                                data:
-                                  entity_id: light.wled_5_tvroom_balken
-                                  brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_wled_5_tvroom_balken)));'
-                    - switch:
-                        id: sw_light_wled_5_tvroom_balken
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: light.toggle
-                                data:
-                                  entity_id: light.wled_5_tvroom_balken
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 6
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "Bedroom Balken LED"
-                        text_font: montserrat_14
-                        width: 100%
-                    - slider:
-                        id: sl_light_wled_5_bedroom_balken
-                        width: 62%
-                        min_value: 0
-                        max_value: 255
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: light.turn_on
-                                data:
-                                  entity_id: light.wled_5_bedroom_balken
-                                  brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_wled_5_bedroom_balken)));'
-                    - switch:
-                        id: sw_light_wled_5_bedroom_balken
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: light.toggle
-                                data:
-                                  entity_id: light.wled_5_bedroom_balken
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 6
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "Kitchen Floor LED"
-                        text_font: montserrat_14
-                        width: 100%
-                    - slider:
-                        id: sl_light_kitchen_wled_led_strip_kitchen_floor
-                        width: 62%
-                        min_value: 0
-                        max_value: 255
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: light.turn_on
-                                data:
-                                  entity_id: light.kitchen_wled_led_strip_kitchen_floor
-                                  brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_kitchen_wled_led_strip_kitchen_floor)));'
-                    - switch:
-                        id: sw_light_kitchen_wled_led_strip_kitchen_floor
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: light.toggle
-                                data:
-                                  entity_id: light.kitchen_wled_led_strip_kitchen_floor
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 6
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "TV Floor LED"
-                        text_font: montserrat_14
-                        width: 100%
-                    - slider:
-                        id: sl_light_wled_cod_m_strip
-                        width: 62%
-                        min_value: 0
-                        max_value: 255
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: light.turn_on
-                                data:
-                                  entity_id: light.wled_cod_m_strip
-                                  brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_wled_cod_m_strip)));'
-                    - switch:
-                        id: sw_light_wled_cod_m_strip
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: light.toggle
-                                data:
-                                  entity_id: light.wled_cod_m_strip
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 6
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "Hue Candle 2"
-                        text_font: montserrat_14
-                        width: 100%
-                    - slider:
-                        id: sl_light_hue_ambiance_candle_2
-                        width: 62%
-                        min_value: 0
-                        max_value: 255
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: light.turn_on
-                                data:
-                                  entity_id: light.hue_ambiance_candle_2
-                                  brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_hue_ambiance_candle_2)));'
-                    - switch:
-                        id: sw_light_hue_ambiance_candle_2
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: light.toggle
-                                data:
-                                  entity_id: light.hue_ambiance_candle_2
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 6
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "Hue Candle 1"
-                        text_font: montserrat_14
-                        width: 100%
-                    - slider:
-                        id: sl_light_hue_ambiance_candle_1
-                        width: 62%
-                        min_value: 0
-                        max_value: 255
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: light.turn_on
-                                data:
-                                  entity_id: light.hue_ambiance_candle_1
-                                  brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_hue_ambiance_candle_1)));'
-                    - switch:
-                        id: sw_light_hue_ambiance_candle_1
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: light.toggle
-                                data:
-                                  entity_id: light.hue_ambiance_candle_1
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 6
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "Kitchen Filament Bulb"
-                        text_font: montserrat_14
-                        width: 100%
-                    - slider:
-                        id: sl_light_kitchen_hue_filament_bulb
-                        width: 62%
-                        min_value: 0
-                        max_value: 255
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: light.turn_on
-                                data:
-                                  entity_id: light.kitchen_hue_filament_bulb
-                                  brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_kitchen_hue_filament_bulb)));'
-                    - switch:
-                        id: sw_light_kitchen_hue_filament_bulb
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: light.toggle
-                                data:
-                                  entity_id: light.kitchen_hue_filament_bulb
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 6
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "Hue Iris TV Left"
-                        text_font: montserrat_14
-                        width: 100%
-                    - slider:
-                        id: sl_light_hue_iris_tv_left
-                        width: 62%
-                        min_value: 0
-                        max_value: 255
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: light.turn_on
-                                data:
-                                  entity_id: light.hue_iris_tv_left
-                                  brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_hue_iris_tv_left)));'
-                    - switch:
-                        id: sw_light_hue_iris_tv_left
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: light.toggle
-                                data:
-                                  entity_id: light.hue_iris_tv_left
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 6
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "Hue Iris TV Right"
-                        text_font: montserrat_14
-                        width: 100%
-                    - slider:
-                        id: sl_light_hue_iris_tv_right
-                        width: 62%
-                        min_value: 0
-                        max_value: 255
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: light.turn_on
-                                data:
-                                  entity_id: light.hue_iris_tv_right
-                                  brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_hue_iris_tv_right)));'
-                    - switch:
-                        id: sw_light_hue_iris_tv_right
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: light.toggle
-                                data:
-                                  entity_id: light.hue_iris_tv_right
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 6
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "Hue Plug Entrance"
-                        text_font: montserrat_14
-                        width: 100%
-                    - obj:
-                        width: 62%
-                        height: 10
-                        bg_opa: transp
-                        border_width: 0
-                        pad_all: 0
-                    - switch:
-                        id: sw_light_hue_smart_plug_eingang
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: light.toggle
-                                data:
-                                  entity_id: light.hue_smart_plug_eingang
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 6
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "Nanoleaf Shapes Bedroom"
-                        text_font: montserrat_14
-                        width: 100%
-                    - slider:
-                        id: sl_light_nanoleaf_shapes_bedroom
-                        width: 62%
-                        min_value: 0
-                        max_value: 255
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: light.turn_on
-                                data:
-                                  entity_id: light.nanoleaf_shapes_bedroom
-                                  brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_nanoleaf_shapes_bedroom)));'
-                    - switch:
-                        id: sw_light_nanoleaf_shapes_bedroom
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: light.toggle
-                                data:
-                                  entity_id: light.nanoleaf_shapes_bedroom
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 6
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "Living Room Shapes"
-                        text_font: montserrat_14
-                        width: 100%
-                    - slider:
-                        id: sl_light_living_room_shapes_spare
-                        width: 62%
-                        min_value: 0
-                        max_value: 255
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: light.turn_on
-                                data:
-                                  entity_id: light.living_room_shapes_spare
-                                  brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_living_room_shapes_spare)));'
-                    - switch:
-                        id: sw_light_living_room_shapes_spare
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: light.toggle
-                                data:
-                                  entity_id: light.living_room_shapes_spare
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 6
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "Neon Floor Lamp"
-                        text_font: montserrat_14
-                        width: 100%
-                    - slider:
-                        id: sl_light_neon_floor_lamp
-                        width: 62%
-                        min_value: 0
-                        max_value: 255
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: light.turn_on
-                                data:
-                                  entity_id: light.neon_floor_lamp
-                                  brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_neon_floor_lamp)));'
-                    - switch:
-                        id: sw_light_neon_floor_lamp
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: light.toggle
-                                data:
-                                  entity_id: light.neon_floor_lamp
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 6
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "Stairs Floor Lamp"
-                        text_font: montserrat_14
-                        width: 100%
-                    - slider:
-                        id: sl_light_stairs_nanoleaf_multicolor_floor_lamp_aufgang_2
-                        width: 62%
-                        min_value: 0
-                        max_value: 255
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: light.turn_on
-                                data:
-                                  entity_id: light.stairs_nanoleaf_multicolor_floor_lamp_aufgang_2
-                                  brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_stairs_nanoleaf_multicolor_floor_lamp_aufgang_2)));'
-                    - switch:
-                        id: sw_light_stairs_nanoleaf_multicolor_floor_lamp_aufgang_2
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: light.toggle
-                                data:
-                                  entity_id: light.stairs_nanoleaf_multicolor_floor_lamp_aufgang_2
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 6
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "Bedroom Floor Lamp"
-                        text_font: montserrat_14
-                        width: 100%
-                    - slider:
-                        id: sl_light_bedroom_nanoleaf_multicolor_floor_lamp_bedroom
-                        width: 62%
-                        min_value: 0
-                        max_value: 255
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: light.turn_on
-                                data:
-                                  entity_id: light.bedroom_nanoleaf_multicolor_floor_lamp_bedroom
-                                  brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_bedroom_nanoleaf_multicolor_floor_lamp_bedroom)));'
-                    - switch:
-                        id: sw_light_bedroom_nanoleaf_multicolor_floor_lamp_bedroom
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: light.toggle
-                                data:
-                                  entity_id: light.bedroom_nanoleaf_multicolor_floor_lamp_bedroom
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 6
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "Bathroom Neon"
-                        text_font: montserrat_14
-                        width: 100%
-                    - obj:
-                        width: 62%
-                        height: 10
-                        bg_opa: transp
-                        border_width: 0
-                        pad_all: 0
-                    - switch:
-                        id: sw_switch_sonoff_1001052430
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: switch.toggle
-                                data:
-                                  entity_id: switch.sonoff_1001052430
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 6
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "Kitchen Spots"
-                        text_font: montserrat_14
-                        width: 100%
-                    - obj:
-                        width: 62%
-                        height: 10
-                        bg_opa: transp
-                        border_width: 0
-                        pad_all: 0
-                    - switch:
-                        id: sw_switch_theben_kuche_spots
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: switch.toggle
-                                data:
-                                  entity_id: switch.theben_kuche_spots
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 6
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "Bathroom Spots"
-                        text_font: montserrat_14
-                        width: 100%
-                    - obj:
-                        width: 62%
-                        height: 10
-                        bg_opa: transp
-                        border_width: 0
-                        pad_all: 0
-                    - switch:
-                        id: sw_switch_shelly_plus1_badezimmer_spots_switch_0
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: switch.toggle
-                                data:
-                                  entity_id: switch.shelly_plus1_badezimmer_spots_switch_0
-          - name: "\U000F00AC"
-            pad_all: 8
-            #pad_gap: 6
-            layout:
-              type: flex
-              flex_flow: column
-            widgets:
-              - obj:
-                  width: 100%
-                  height: size_content
-                  bg_opa: transp
-                  border_width: 0
-                  pad_all: 0
-                  #pad_gap: 8
-                  layout:
-                    type: flex
-                    flex_flow: row
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "\U000F075A"
-                        text_font: mdi_20
-                    - label:
-                        id: lbl_hdr_music
-                        text: "Music"
-                        text_font: montserrat_20
-                        width: 80%
-                        long_mode: dot
-              - obj:
-                  width: 100%
-                  height: size_content
-                  bg_opa: transp
-                  border_width: 0
-                  pad_all: 0
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                  widgets:
-                    - button:
-                        width: 48%
-                        height: 64
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.play_media
-                                data:
-                                  entity_id: media_player.kitchen_move_l_2
-                                  media_content_type: music
-                                  media_content_id: "aac://http://livestreaming-node-2.srg-ssr.ch/srgssr/rsp/aac/96"
-                        widgets:
-                          - label:
-                              text: "\U000F0439"
-                              text_font: mdi_20
-                              align: left_mid
-                              x: 4
-                          - label:
-                              text: "Kitchen: Swiss Pop"
-                              text_font: montserrat_14
-                              align: center
-                              x: 18
-                              width: 70%
-                              text_align: center
-                              long_mode: dot
+            - name: "\U000F0335"
+              pad_all: 8
+              #pad_gap: 6
+              layout:
+                type: flex
+                flex_flow: column
+              widgets:
+                - obj:
+                    width: 100%
+                    height: size_content
+                    bg_opa: transp
+                    border_width: 0
+                    pad_all: 0
+                    #pad_gap: 8
+                    layout:
+                      type: flex
+                      flex_flow: row
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "\U000F06B5"
+                          text_font: mdi_20
+                      - label:
+                          id: lbl_hdr_lights
+                          text: "Lights"
+                          text_font: montserrat_20
+                          width: 80%
+                          long_mode: dot
+                - obj:
+                    width: 100%
+                    height: size_content
+                    bg_opa: transp
+                    border_width: 0
+                    pad_all: 0
+                    #pad_gap: 8
+                    layout:
+                      type: flex
+                      flex_flow: row
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "\U000F05A8"
+                          text_font: mdi_20
+                      - label:
+                          id: lbl_illum
+                          text: "Illuminance: -"
+                          text_font: montserrat_14
+                          width: 80%
+                          long_mode: dot
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 6
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "Living Room Floor LED"
+                          text_font: montserrat_14
+                          width: 100%
+                      - slider:
+                          id: sl_light_wled_gledoptolwed32
+                          width: 62%
+                          min_value: 0
+                          max_value: 255
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: light.turn_on
+                                  data:
+                                    entity_id: light.wled_gledoptolwed32
+                                    brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_wled_gledoptolwed32)));'
+                      - switch:
+                          id: sw_light_wled_gledoptolwed32
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: light.toggle
+                                  data:
+                                    entity_id: light.wled_gledoptolwed32
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 6
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "TV Balken LED"
+                          text_font: montserrat_14
+                          width: 100%
+                      - slider:
+                          id: sl_light_wled_5_tvroom_balken
+                          width: 62%
+                          min_value: 0
+                          max_value: 255
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: light.turn_on
+                                  data:
+                                    entity_id: light.wled_5_tvroom_balken
+                                    brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_wled_5_tvroom_balken)));'
+                      - switch:
+                          id: sw_light_wled_5_tvroom_balken
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: light.toggle
+                                  data:
+                                    entity_id: light.wled_5_tvroom_balken
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 6
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "Bedroom Balken LED"
+                          text_font: montserrat_14
+                          width: 100%
+                      - slider:
+                          id: sl_light_wled_5_bedroom_balken
+                          width: 62%
+                          min_value: 0
+                          max_value: 255
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: light.turn_on
+                                  data:
+                                    entity_id: light.wled_5_bedroom_balken
+                                    brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_wled_5_bedroom_balken)));'
+                      - switch:
+                          id: sw_light_wled_5_bedroom_balken
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: light.toggle
+                                  data:
+                                    entity_id: light.wled_5_bedroom_balken
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 6
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "Kitchen Floor LED"
+                          text_font: montserrat_14
+                          width: 100%
+                      - slider:
+                          id: sl_light_kitchen_wled_led_strip_kitchen_floor
+                          width: 62%
+                          min_value: 0
+                          max_value: 255
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: light.turn_on
+                                  data:
+                                    entity_id: light.kitchen_wled_led_strip_kitchen_floor
+                                    brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_kitchen_wled_led_strip_kitchen_floor)));'
+                      - switch:
+                          id: sw_light_kitchen_wled_led_strip_kitchen_floor
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: light.toggle
+                                  data:
+                                    entity_id: light.kitchen_wled_led_strip_kitchen_floor
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 6
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "TV Floor LED"
+                          text_font: montserrat_14
+                          width: 100%
+                      - slider:
+                          id: sl_light_wled_cod_m_strip
+                          width: 62%
+                          min_value: 0
+                          max_value: 255
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: light.turn_on
+                                  data:
+                                    entity_id: light.wled_cod_m_strip
+                                    brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_wled_cod_m_strip)));'
+                      - switch:
+                          id: sw_light_wled_cod_m_strip
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: light.toggle
+                                  data:
+                                    entity_id: light.wled_cod_m_strip
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 6
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "Hue Candle 2"
+                          text_font: montserrat_14
+                          width: 100%
+                      - slider:
+                          id: sl_light_hue_ambiance_candle_2
+                          width: 62%
+                          min_value: 0
+                          max_value: 255
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: light.turn_on
+                                  data:
+                                    entity_id: light.hue_ambiance_candle_2
+                                    brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_hue_ambiance_candle_2)));'
+                      - switch:
+                          id: sw_light_hue_ambiance_candle_2
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: light.toggle
+                                  data:
+                                    entity_id: light.hue_ambiance_candle_2
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 6
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "Hue Candle 1"
+                          text_font: montserrat_14
+                          width: 100%
+                      - slider:
+                          id: sl_light_hue_ambiance_candle_1
+                          width: 62%
+                          min_value: 0
+                          max_value: 255
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: light.turn_on
+                                  data:
+                                    entity_id: light.hue_ambiance_candle_1
+                                    brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_hue_ambiance_candle_1)));'
+                      - switch:
+                          id: sw_light_hue_ambiance_candle_1
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: light.toggle
+                                  data:
+                                    entity_id: light.hue_ambiance_candle_1
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 6
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "Kitchen Filament Bulb"
+                          text_font: montserrat_14
+                          width: 100%
+                      - slider:
+                          id: sl_light_kitchen_hue_filament_bulb
+                          width: 62%
+                          min_value: 0
+                          max_value: 255
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: light.turn_on
+                                  data:
+                                    entity_id: light.kitchen_hue_filament_bulb
+                                    brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_kitchen_hue_filament_bulb)));'
+                      - switch:
+                          id: sw_light_kitchen_hue_filament_bulb
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: light.toggle
+                                  data:
+                                    entity_id: light.kitchen_hue_filament_bulb
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 6
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "Hue Iris TV Left"
+                          text_font: montserrat_14
+                          width: 100%
+                      - slider:
+                          id: sl_light_hue_iris_tv_left
+                          width: 62%
+                          min_value: 0
+                          max_value: 255
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: light.turn_on
+                                  data:
+                                    entity_id: light.hue_iris_tv_left
+                                    brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_hue_iris_tv_left)));'
+                      - switch:
+                          id: sw_light_hue_iris_tv_left
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: light.toggle
+                                  data:
+                                    entity_id: light.hue_iris_tv_left
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 6
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "Hue Iris TV Right"
+                          text_font: montserrat_14
+                          width: 100%
+                      - slider:
+                          id: sl_light_hue_iris_tv_right
+                          width: 62%
+                          min_value: 0
+                          max_value: 255
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: light.turn_on
+                                  data:
+                                    entity_id: light.hue_iris_tv_right
+                                    brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_hue_iris_tv_right)));'
+                      - switch:
+                          id: sw_light_hue_iris_tv_right
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: light.toggle
+                                  data:
+                                    entity_id: light.hue_iris_tv_right
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 6
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "Hue Plug Entrance"
+                          text_font: montserrat_14
+                          width: 100%
+                      - obj:
+                          width: 62%
+                          height: 10
+                          bg_opa: transp
+                          border_width: 0
+                          pad_all: 0
+                      - switch:
+                          id: sw_light_hue_smart_plug_eingang
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: light.toggle
+                                  data:
+                                    entity_id: light.hue_smart_plug_eingang
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 6
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "Nanoleaf Shapes Bedroom"
+                          text_font: montserrat_14
+                          width: 100%
+                      - slider:
+                          id: sl_light_nanoleaf_shapes_bedroom
+                          width: 62%
+                          min_value: 0
+                          max_value: 255
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: light.turn_on
+                                  data:
+                                    entity_id: light.nanoleaf_shapes_bedroom
+                                    brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_nanoleaf_shapes_bedroom)));'
+                      - switch:
+                          id: sw_light_nanoleaf_shapes_bedroom
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: light.toggle
+                                  data:
+                                    entity_id: light.nanoleaf_shapes_bedroom
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 6
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "Living Room Shapes"
+                          text_font: montserrat_14
+                          width: 100%
+                      - slider:
+                          id: sl_light_living_room_shapes_spare
+                          width: 62%
+                          min_value: 0
+                          max_value: 255
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: light.turn_on
+                                  data:
+                                    entity_id: light.living_room_shapes_spare
+                                    brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_living_room_shapes_spare)));'
+                      - switch:
+                          id: sw_light_living_room_shapes_spare
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: light.toggle
+                                  data:
+                                    entity_id: light.living_room_shapes_spare
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 6
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "Neon Floor Lamp"
+                          text_font: montserrat_14
+                          width: 100%
+                      - slider:
+                          id: sl_light_neon_floor_lamp
+                          width: 62%
+                          min_value: 0
+                          max_value: 255
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: light.turn_on
+                                  data:
+                                    entity_id: light.neon_floor_lamp
+                                    brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_neon_floor_lamp)));'
+                      - switch:
+                          id: sw_light_neon_floor_lamp
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: light.toggle
+                                  data:
+                                    entity_id: light.neon_floor_lamp
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 6
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "Stairs Floor Lamp"
+                          text_font: montserrat_14
+                          width: 100%
+                      - slider:
+                          id: sl_light_stairs_nanoleaf_multicolor_floor_lamp_aufgang_2
+                          width: 62%
+                          min_value: 0
+                          max_value: 255
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: light.turn_on
+                                  data:
+                                    entity_id: light.stairs_nanoleaf_multicolor_floor_lamp_aufgang_2
+                                    brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_stairs_nanoleaf_multicolor_floor_lamp_aufgang_2)));'
+                      - switch:
+                          id: sw_light_stairs_nanoleaf_multicolor_floor_lamp_aufgang_2
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: light.toggle
+                                  data:
+                                    entity_id: light.stairs_nanoleaf_multicolor_floor_lamp_aufgang_2
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 6
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "Bedroom Floor Lamp"
+                          text_font: montserrat_14
+                          width: 100%
+                      - slider:
+                          id: sl_light_bedroom_nanoleaf_multicolor_floor_lamp_bedroom
+                          width: 62%
+                          min_value: 0
+                          max_value: 255
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: light.turn_on
+                                  data:
+                                    entity_id: light.bedroom_nanoleaf_multicolor_floor_lamp_bedroom
+                                    brightness: !lambda 'return std::to_string((int) lv_slider_get_value(id(sl_light_bedroom_nanoleaf_multicolor_floor_lamp_bedroom)));'
+                      - switch:
+                          id: sw_light_bedroom_nanoleaf_multicolor_floor_lamp_bedroom
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: light.toggle
+                                  data:
+                                    entity_id: light.bedroom_nanoleaf_multicolor_floor_lamp_bedroom
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 6
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "Bathroom Neon"
+                          text_font: montserrat_14
+                          width: 100%
+                      - obj:
+                          width: 62%
+                          height: 10
+                          bg_opa: transp
+                          border_width: 0
+                          pad_all: 0
+                      - switch:
+                          id: sw_switch_sonoff_1001052430
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: switch.toggle
+                                  data:
+                                    entity_id: switch.sonoff_1001052430
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 6
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "Kitchen Spots"
+                          text_font: montserrat_14
+                          width: 100%
+                      - obj:
+                          width: 62%
+                          height: 10
+                          bg_opa: transp
+                          border_width: 0
+                          pad_all: 0
+                      - switch:
+                          id: sw_switch_theben_kuche_spots
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: switch.toggle
+                                  data:
+                                    entity_id: switch.theben_kuche_spots
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 6
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "Bathroom Spots"
+                          text_font: montserrat_14
+                          width: 100%
+                      - obj:
+                          width: 62%
+                          height: 10
+                          bg_opa: transp
+                          border_width: 0
+                          pad_all: 0
+                      - switch:
+                          id: sw_switch_shelly_plus1_badezimmer_spots_switch_0
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: switch.toggle
+                                  data:
+                                    entity_id: switch.shelly_plus1_badezimmer_spots_switch_0
+            - name: "\U000F00AC"
+              pad_all: 8
+              #pad_gap: 6
+              layout:
+                type: flex
+                flex_flow: column
+              widgets:
+                - obj:
+                    width: 100%
+                    height: size_content
+                    bg_opa: transp
+                    border_width: 0
+                    pad_all: 0
+                    #pad_gap: 8
+                    layout:
+                      type: flex
+                      flex_flow: row
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "\U000F075A"
+                          text_font: mdi_20
+                      - label:
+                          id: lbl_hdr_music
+                          text: "Music"
+                          text_font: montserrat_20
+                          width: 80%
+                          long_mode: dot
+                - obj:
+                    width: 100%
+                    height: size_content
+                    bg_opa: transp
+                    border_width: 0
+                    pad_all: 0
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                    widgets:
+                      - button:
+                          width: 48%
+                          height: 64
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.play_media
+                                  data:
+                                    entity_id: media_player.kitchen_move_l_2
+                                    media_content_type: music
+                                    media_content_id: "aac://http://livestreaming-node-2.srg-ssr.ch/srgssr/rsp/aac/96"
+                          widgets:
+                            - label:
+                                text: "\U000F0439"
+                                text_font: mdi_20
+                                align: left_mid
+                                x: 4
+                            - label:
+                                text: "Kitchen: Swiss Pop"
+                                text_font: montserrat_14
+                                align: center
+                                x: 18
+                                width: 70%
+                                text_align: center
+                                long_mode: dot
 
-                    - button:
-                        width: 48%
-                        height: 64
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.play_media
-                                data:
-                                  entity_id: media_player.kitchen_move_l_2
-                                  media_content_type: music
-                                  media_content_id: "aac://https://stream.srg-ssr.ch/m/rsj/aacp_96"
-                        widgets:
-                          - label:
-                              text: "\U000F0439"
-                              text_font: mdi_20
-                              align: left_mid
-                              x: 4
-                          - label:
-                              text: "Kitchen: Swiss Jazz"
-                              text_font: montserrat_14
-                              align: center
-                              x: 18
-                              width: 70%
-                              text_align: center
-                              long_mode: dot
+                      - button:
+                          width: 48%
+                          height: 64
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.play_media
+                                  data:
+                                    entity_id: media_player.kitchen_move_l_2
+                                    media_content_type: music
+                                    media_content_id: "aac://https://stream.srg-ssr.ch/m/rsj/aacp_96"
+                          widgets:
+                            - label:
+                                text: "\U000F0439"
+                                text_font: mdi_20
+                                align: left_mid
+                                x: 4
+                            - label:
+                                text: "Kitchen: Swiss Jazz"
+                                text_font: montserrat_14
+                                align: center
+                                x: 18
+                                width: 70%
+                                text_align: center
+                                long_mode: dot
 
-                    - button:
-                        width: 48%
-                        height: 64
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.play_media
-                                data:
-                                  entity_id: media_player.kitchen_move_l_2
-                                  media_content_type: music
-                                  media_content_id: "x-rincon-mp3radio://http://radio.stereoscenic.com/asp-h"
-                        widgets:
-                          - label:
-                              text: "\U000F0439"
-                              text_font: mdi_20
-                              align: left_mid
-                              x: 4
-                          - label:
-                              text: "Kitchen: Sleeping Pill"
-                              text_font: montserrat_14
-                              align: center
-                              x: 18
-                              width: 70%
-                              text_align: center
-                              long_mode: dot
+                      - button:
+                          width: 48%
+                          height: 64
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.play_media
+                                  data:
+                                    entity_id: media_player.kitchen_move_l_2
+                                    media_content_type: music
+                                    media_content_id: "x-rincon-mp3radio://http://radio.stereoscenic.com/asp-h"
+                          widgets:
+                            - label:
+                                text: "\U000F0439"
+                                text_font: mdi_20
+                                align: left_mid
+                                x: 4
+                            - label:
+                                text: "Kitchen: Sleeping Pill"
+                                text_font: montserrat_14
+                                align: center
+                                x: 18
+                                width: 70%
+                                text_align: center
+                                long_mode: dot
 
-                    - button:
-                        width: 48%
-                        height: 64
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: scene.turn_on
-                                data:
-                                  entity_id: scene.play_swiss_classic
-                        widgets:
-                          - label:
-                              text: "\U000F075A"
-                              text_font: mdi_20
-                              align: left_mid
-                              x: 4
-                          - label:
-                              text: "Swiss Classic"
-                              text_font: montserrat_14
-                              align: center
-                              x: 18
-                              width: 70%
-                              text_align: center
-                              long_mode: dot
+                      - button:
+                          width: 48%
+                          height: 64
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: scene.turn_on
+                                  data:
+                                    entity_id: scene.play_swiss_classic
+                          widgets:
+                            - label:
+                                text: "\U000F075A"
+                                text_font: mdi_20
+                                align: left_mid
+                                x: 4
+                            - label:
+                                text: "Swiss Classic"
+                                text_font: montserrat_14
+                                align: center
+                                x: 18
+                                width: 70%
+                                text_align: center
+                                long_mode: dot
 
+                      - button:
+                          width: 48%
+                          height: 64
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: scene.turn_on
+                                  data:
+                                    entity_id: scene.play_swiss_jazz_duplicate_2
+                          widgets:
+                            - label:
+                                text: "\U000F075A"
+                                text_font: mdi_20
+                                align: left_mid
+                                x: 4
+                            - label:
+                                text: "Swiss Jazz"
+                                text_font: montserrat_14
+                                align: center
+                                x: 18
+                                width: 70%
+                                text_align: center
+                                long_mode: dot
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 8
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "\U000F04C3"
+                          text_font: mdi_20
+                          width: 8%
+                      - label:
+                          text: "Kitchen"
+                          text_font: montserrat_20
+                          width: 47%
+                      - label:
+                          id: lbl_media_player_kitchen_move_l_2_state
+                          text: "-"
+                          text_font: montserrat_14
+                          width: 40%
+                          text_align: right
+                      - label:
+                          id: lbl_media_player_kitchen_move_l_2_title
+                          text: "-"
+                          text_font: montserrat_14
+                          width: 100%
+                          long_mode: scroll_circular
+                      - button:
+                          width: 22%
+                          height: 44
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.media_previous_track
+                                  data:
+                                    entity_id: media_player.kitchen_move_l_2
+                          widgets:
+                            - label:
+                                text: "\U000F04AE"
+                                text_font: mdi_28
+                                align: center
+                      - button:
+                          width: 22%
+                          height: 44
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.media_play_pause
+                                  data:
+                                    entity_id: media_player.kitchen_move_l_2
+                          widgets:
+                            - label:
+                                text: "\U000F040E"
+                                text_font: mdi_28
+                                align: center
+                      - button:
+                          width: 22%
+                          height: 44
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.media_next_track
+                                  data:
+                                    entity_id: media_player.kitchen_move_l_2
+                          widgets:
+                            - label:
+                                text: "\U000F04AD"
+                                text_font: mdi_28
+                                align: center
+                      - slider:
+                          id: sl_media_player_kitchen_move_l_2_vol
+                          width: 90%
+                          min_value: 0
+                          max_value: 100
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.volume_set
+                                  data:
+                                    entity_id: media_player.kitchen_move_l_2
+                                    volume_level: !lambda 'return std::to_string(lv_slider_get_value(id(sl_media_player_kitchen_move_l_2_vol)) / 100.0);'
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 8
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "\U000F04C3"
+                          text_font: mdi_20
+                          width: 8%
+                      - label:
+                          text: "Bedroom"
+                          text_font: montserrat_20
+                          width: 47%
+                      - label:
+                          id: lbl_media_player_bedroom_l_state
+                          text: "-"
+                          text_font: montserrat_14
+                          width: 40%
+                          text_align: right
+                      - label:
+                          id: lbl_media_player_bedroom_l_title
+                          text: "-"
+                          text_font: montserrat_14
+                          width: 100%
+                          long_mode: scroll_circular
+                      - button:
+                          width: 22%
+                          height: 44
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.media_previous_track
+                                  data:
+                                    entity_id: media_player.bedroom_l
+                          widgets:
+                            - label:
+                                text: "\U000F04AE"
+                                text_font: mdi_28
+                                align: center
+                      - button:
+                          width: 22%
+                          height: 44
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.media_play_pause
+                                  data:
+                                    entity_id: media_player.bedroom_l
+                          widgets:
+                            - label:
+                                text: "\U000F040E"
+                                text_font: mdi_28
+                                align: center
+                      - button:
+                          width: 22%
+                          height: 44
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.media_next_track
+                                  data:
+                                    entity_id: media_player.bedroom_l
+                          widgets:
+                            - label:
+                                text: "\U000F04AD"
+                                text_font: mdi_28
+                                align: center
+                      - slider:
+                          id: sl_media_player_bedroom_l_vol
+                          width: 90%
+                          min_value: 0
+                          max_value: 100
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.volume_set
+                                  data:
+                                    entity_id: media_player.bedroom_l
+                                    volume_level: !lambda 'return std::to_string(lv_slider_get_value(id(sl_media_player_bedroom_l_vol)) / 100.0);'
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 8
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "\U000F04C3"
+                          text_font: mdi_20
+                          width: 8%
+                      - label:
+                          text: "Office"
+                          text_font: montserrat_20
+                          width: 47%
+                      - label:
+                          id: lbl_media_player_office_state
+                          text: "-"
+                          text_font: montserrat_14
+                          width: 40%
+                          text_align: right
+                      - label:
+                          id: lbl_media_player_office_title
+                          text: "-"
+                          text_font: montserrat_14
+                          width: 100%
+                          long_mode: scroll_circular
+                      - button:
+                          width: 22%
+                          height: 44
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.media_previous_track
+                                  data:
+                                    entity_id: media_player.office
+                          widgets:
+                            - label:
+                                text: "\U000F04AE"
+                                text_font: mdi_28
+                                align: center
+                      - button:
+                          width: 22%
+                          height: 44
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.media_play_pause
+                                  data:
+                                    entity_id: media_player.office
+                          widgets:
+                            - label:
+                                text: "\U000F040E"
+                                text_font: mdi_28
+                                align: center
+                      - button:
+                          width: 22%
+                          height: 44
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.media_next_track
+                                  data:
+                                    entity_id: media_player.office
+                          widgets:
+                            - label:
+                                text: "\U000F04AD"
+                                text_font: mdi_28
+                                align: center
+                      - slider:
+                          id: sl_media_player_office_vol
+                          width: 90%
+                          min_value: 0
+                          max_value: 100
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.volume_set
+                                  data:
+                                    entity_id: media_player.office
+                                    volume_level: !lambda 'return std::to_string(lv_slider_get_value(id(sl_media_player_office_vol)) / 100.0);'
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 8
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "\U000F04C3"
+                          text_font: mdi_20
+                          width: 8%
+                      - label:
+                          text: "Bathroom"
+                          text_font: montserrat_20
+                          width: 47%
+                      - label:
+                          id: lbl_media_player_the_orphan_state
+                          text: "-"
+                          text_font: montserrat_14
+                          width: 40%
+                          text_align: right
+                      - label:
+                          id: lbl_media_player_the_orphan_title
+                          text: "-"
+                          text_font: montserrat_14
+                          width: 100%
+                          long_mode: scroll_circular
+                      - button:
+                          width: 22%
+                          height: 44
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.media_previous_track
+                                  data:
+                                    entity_id: media_player.the_orphan
+                          widgets:
+                            - label:
+                                text: "\U000F04AE"
+                                text_font: mdi_28
+                                align: center
+                      - button:
+                          width: 22%
+                          height: 44
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.media_play_pause
+                                  data:
+                                    entity_id: media_player.the_orphan
+                          widgets:
+                            - label:
+                                text: "\U000F040E"
+                                text_font: mdi_28
+                                align: center
+                      - button:
+                          width: 22%
+                          height: 44
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.media_next_track
+                                  data:
+                                    entity_id: media_player.the_orphan
+                          widgets:
+                            - label:
+                                text: "\U000F04AD"
+                                text_font: mdi_28
+                                align: center
+                      - slider:
+                          id: sl_media_player_the_orphan_vol
+                          width: 90%
+                          min_value: 0
+                          max_value: 100
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.volume_set
+                                  data:
+                                    entity_id: media_player.the_orphan
+                                    volume_level: !lambda 'return std::to_string(lv_slider_get_value(id(sl_media_player_the_orphan_vol)) / 100.0);'
+                - obj:
+                    width: 100%
+                    height: size_content
+                    pad_all: 8
+                    #pad_gap: 6
+                    layout:
+                      type: flex
+                      flex_flow: row_wrap
+                      flex_align_cross: center
+                    widgets:
+                      - label:
+                          text: "\U000F04C3"
+                          text_font: mdi_20
+                          width: 8%
+                      - label:
+                          text: "TV Room"
+                          text_font: montserrat_20
+                          width: 47%
+                      - label:
+                          id: lbl_media_player_tv_room_state
+                          text: "-"
+                          text_font: montserrat_14
+                          width: 40%
+                          text_align: right
+                      - label:
+                          id: lbl_media_player_tv_room_title
+                          text: "-"
+                          text_font: montserrat_14
+                          width: 100%
+                          long_mode: scroll_circular
+                      - button:
+                          width: 22%
+                          height: 44
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.media_previous_track
+                                  data:
+                                    entity_id: media_player.tv_room
+                          widgets:
+                            - label:
+                                text: "\U000F04AE"
+                                text_font: mdi_28
+                                align: center
+                      - button:
+                          width: 22%
+                          height: 44
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.media_play_pause
+                                  data:
+                                    entity_id: media_player.tv_room
+                          widgets:
+                            - label:
+                                text: "\U000F040E"
+                                text_font: mdi_28
+                                align: center
+                      - button:
+                          width: 22%
+                          height: 44
+                          on_click:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.media_next_track
+                                  data:
+                                    entity_id: media_player.tv_room
+                          widgets:
+                            - label:
+                                text: "\U000F04AD"
+                                text_font: mdi_28
+                                align: center
+                      - slider:
+                          id: sl_media_player_tv_room_vol
+                          width: 90%
+                          min_value: 0
+                          max_value: 100
+                          on_release:
+                            then:
+                              - homeassistant.action:
+                                  action: media_player.volume_set
+                                  data:
+                                    entity_id: media_player.tv_room
+                                    volume_level: !lambda 'return std::to_string(lv_slider_get_value(id(sl_media_player_tv_room_vol)) / 100.0);'
+            - name: "\U000F050F"
+              pad_all: 8
+              #pad_gap: 6
+              layout:
+                type: flex
+                flex_flow: column
+              widgets:
+                - obj:
+                  bg_opa: TRANSP
+                  border_opa: TRANSP
+                  width: 480
+                  height: 460
+                  align: TOP_LEFT
+                  x: 0
+                  y: 0
+                  layout:
+                    type: GRID
+                    pad_row: 10
+                    pad_column: 10
+                    grid_columns: [FR(1), FR(1), FR(1), FR(1), FR(1), FR(1)]
+                    grid_rows: [FR(1), FR(1), FR(1), FR(1), FR(1), FR(1)]
+                  widgets:
                     - button:
-                        width: 48%
-                        height: 64
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: scene.turn_on
-                                data:
-                                  entity_id: scene.play_swiss_jazz_duplicate_2
+                        checkable: false
+                        grid_cell_row_pos: 0
+                        grid_cell_column_pos: 0
+                        grid_cell_x_align: STRETCH
+                        grid_cell_y_align: STRETCH
+                        grid_cell_row_span: 3
+                        grid_cell_column_span: 3
+                        bg_opa: 35%
+                        on_short_click:
+                          - homeassistant.action:
+                              action: cover.toggle
+                              data:
+                                entity_id: "cover.storen_bedroom"
+                        on_long_press:
+                          - homeassistant.action:
+                              action: cover.stop_cover
+                              data:
+                                entity_id: "cover.storen_bedroom"
                         widgets:
                           - label:
-                              text: "\U000F075A"
-                              text_font: mdi_20
-                              align: left_mid
-                              x: 4
-                          - label:
-                              text: "Swiss Jazz"
-                              text_font: montserrat_14
+                              id: shutter_widget_icon_0
+                              text_font: $icon_font
                               align: center
-                              x: 18
-                              width: 70%
-                              text_align: center
+                              text: $blinds_open
+                          - label:
+                              id: shutter_widget_name_0
+                              text_font: label_font
+                              align: top_mid
+                              text: "-"
                               long_mode: dot
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 8
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "\U000F04C3"
-                        text_font: mdi_20
-                        width: 8%
-                    - label:
-                        text: "Kitchen"
-                        text_font: montserrat_20
-                        width: 47%
-                    - label:
-                        id: lbl_media_player_kitchen_move_l_2_state
-                        text: "-"
-                        text_font: montserrat_14
-                        width: 40%
-                        text_align: right
-                    - label:
-                        id: lbl_media_player_kitchen_move_l_2_title
-                        text: "-"
-                        text_font: montserrat_14
-                        width: 100%
-                        long_mode: scroll_circular
+                              y: -5
+                          - label:
+                              id: shutter_widget_state_0
+                              text_font: $icon_font
+                              align: bottom_mid
+                              text: $blinds_closed
+                              long_mode: dot
+                              y: 5
                     - button:
-                        width: 22%
-                        height: 44
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.media_previous_track
-                                data:
-                                  entity_id: media_player.kitchen_move_l_2
+                        checkable: false
+                        grid_cell_row_pos: 0
+                        grid_cell_column_pos: 3
+                        grid_cell_x_align: STRETCH
+                        grid_cell_y_align: STRETCH
+                        grid_cell_row_span: 3
+                        grid_cell_column_span: 3
+                        bg_opa: 35%
+                        on_short_click:
+                          - homeassistant.action:
+                              action: cover.toggle
+                              data:
+                                entity_id: "cover.living_room"
+                        on_long_press:
+                          - homeassistant.action:
+                              action: cover.stop_cover
+                              data:
+                                entity_id: "cover.living_room"
                         widgets:
                           - label:
-                              text: "\U000F04AE"
-                              text_font: mdi_28
+                              id: shutter_widget_icon_1
+                              text_font: $icon_font
                               align: center
+                              text: $blinds_open
+                          - label:
+                              id: shutter_widget_name_1
+                              text_font: label_font
+                              align: top_mid
+                              text: "Living Room"
+                              long_mode: dot
+                              y: -5
+                          - label:
+                              id: shutter_widget_state_1
+                              text_font: icon_font
+                              align: bottom_mid
+                              text: $blinds_closed
+                              long_mode: dot
+                              y: 5
                     - button:
-                        width: 22%
-                        height: 44
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.media_play_pause
-                                data:
-                                  entity_id: media_player.kitchen_move_l_2
+                        checkable: false
+                        grid_cell_row_pos: 3
+                        grid_cell_column_pos: 0
+                        grid_cell_x_align: STRETCH
+                        grid_cell_y_align: STRETCH
+                        grid_cell_row_span: 3
+                        grid_cell_column_span: 3
+                        bg_opa: 35%
+                        on_short_click:
+                          - homeassistant.action:
+                              action: cover.toggle_cover
+                              data:
+                                entity_id: "cover.tv_room"
+                        on_long_press:
+                          - homeassistant.action:
+                              action: cover.stop_cover
+                              data:
+                                entity_id: "cover.tv_room"
+                        on_swipe_up:
+                          - homeassistant.action:
+                              action: cover.open_cover
+                              data:
+                                entity_id: "cover.tv_room"
+                        on_swipe_down:
+                          - homeassistant.action:
+                              action: cover.close_cover
+                              data:
+                                entity_id: "cover.tv_room"
                         widgets:
                           - label:
-                              text: "\U000F040E"
-                              text_font: mdi_28
+                              id: shutter_widget_icon_2
+                              text_font: $icon_font
                               align: center
+                              text: $blinds_open
+                          - label:
+                              id: shutter_widget_name_2
+                              text_font: label_font
+                              align: top_mid
+                              text: "TV Room"
+                              long_mode: dot
+                              y: -5
+                          - label:
+                              id: shutter_widget_state_2
+                              text_font: $icon_font
+                              align: bottom_mid
+                              text: $blinds_closed
+                              long_mode: dot
+                              y: 5
                     - button:
-                        width: 22%
-                        height: 44
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.media_next_track
-                                data:
-                                  entity_id: media_player.kitchen_move_l_2
+                        checkable: false
+                        grid_cell_row_pos: 3
+                        grid_cell_column_pos: 3
+                        grid_cell_x_align: STRETCH
+                        grid_cell_y_align: STRETCH
+                        grid_cell_row_span: 3
+                        grid_cell_column_span: 3
+                        bg_opa: 35%
+                        on_short_click:
+                          - homeassistant.action:
+                              action: cover.toggle
+                              data:
+                                entity_id: "cover.storen_kitchen"
+                        on_long_press:
+                          - homeassistant.action:
+                              action: cover.stop_cover
+                              data:
+                                entity_id: "cover.storen_kitchen"
+                        on_swipe_up:
+                          - homeassistant.action:
+                              action: cover.open_cover
+                              data:
+                                entity_id: "cover.storen_kitchen"
+                        on_swipe_down:
+                          - homeassistant.action:
+                              action: cover.close_cover
+                              data:
+                                entity_id: "cover.storen_kitchen"
                         widgets:
                           - label:
-                              text: "\U000F04AD"
-                              text_font: mdi_28
+                              id: shutter_widget_icon_3
+                              text_font: $icon_font
                               align: center
-                    - slider:
-                        id: sl_media_player_kitchen_move_l_2_vol
-                        width: 90%
-                        min_value: 0
-                        max_value: 100
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.volume_set
-                                data:
-                                  entity_id: media_player.kitchen_move_l_2
-                                  volume_level: !lambda 'return std::to_string(lv_slider_get_value(id(sl_media_player_kitchen_move_l_2_vol)) / 100.0);'
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 8
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "\U000F04C3"
-                        text_font: mdi_20
-                        width: 8%
-                    - label:
-                        text: "Bedroom"
-                        text_font: montserrat_20
-                        width: 47%
-                    - label:
-                        id: lbl_media_player_bedroom_l_state
-                        text: "-"
-                        text_font: montserrat_14
-                        width: 40%
-                        text_align: right
-                    - label:
-                        id: lbl_media_player_bedroom_l_title
-                        text: "-"
-                        text_font: montserrat_14
-                        width: 100%
-                        long_mode: scroll_circular
-                    - button:
-                        width: 22%
-                        height: 44
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.media_previous_track
-                                data:
-                                  entity_id: media_player.bedroom_l
-                        widgets:
+                              text: $blinds_open
                           - label:
-                              text: "\U000F04AE"
-                              text_font: mdi_28
-                              align: center
-                    - button:
-                        width: 22%
-                        height: 44
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.media_play_pause
-                                data:
-                                  entity_id: media_player.bedroom_l
-                        widgets:
+                              id: shutter_widget_name_3
+                              text_font: label_font
+                              align: top_mid
+                              text: "\U000F0730"
+                              long_mode: dot
+                              y: -5
                           - label:
-                              text: "\U000F040E"
-                              text_font: mdi_28
-                              align: center
-                    - button:
-                        width: 22%
-                        height: 44
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.media_next_track
-                                data:
-                                  entity_id: media_player.bedroom_l
-                        widgets:
-                          - label:
-                              text: "\U000F04AD"
-                              text_font: mdi_28
-                              align: center
-                    - slider:
-                        id: sl_media_player_bedroom_l_vol
-                        width: 90%
-                        min_value: 0
-                        max_value: 100
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.volume_set
-                                data:
-                                  entity_id: media_player.bedroom_l
-                                  volume_level: !lambda 'return std::to_string(lv_slider_get_value(id(sl_media_player_bedroom_l_vol)) / 100.0);'
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 8
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "\U000F04C3"
-                        text_font: mdi_20
-                        width: 8%
-                    - label:
-                        text: "Office"
-                        text_font: montserrat_20
-                        width: 47%
-                    - label:
-                        id: lbl_media_player_office_state
-                        text: "-"
-                        text_font: montserrat_14
-                        width: 40%
-                        text_align: right
-                    - label:
-                        id: lbl_media_player_office_title
-                        text: "-"
-                        text_font: montserrat_14
-                        width: 100%
-                        long_mode: scroll_circular
-                    - button:
-                        width: 22%
-                        height: 44
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.media_previous_track
-                                data:
-                                  entity_id: media_player.office
-                        widgets:
-                          - label:
-                              text: "\U000F04AE"
-                              text_font: mdi_28
-                              align: center
-                    - button:
-                        width: 22%
-                        height: 44
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.media_play_pause
-                                data:
-                                  entity_id: media_player.office
-                        widgets:
-                          - label:
-                              text: "\U000F040E"
-                              text_font: mdi_28
-                              align: center
-                    - button:
-                        width: 22%
-                        height: 44
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.media_next_track
-                                data:
-                                  entity_id: media_player.office
-                        widgets:
-                          - label:
-                              text: "\U000F04AD"
-                              text_font: mdi_28
-                              align: center
-                    - slider:
-                        id: sl_media_player_office_vol
-                        width: 90%
-                        min_value: 0
-                        max_value: 100
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.volume_set
-                                data:
-                                  entity_id: media_player.office
-                                  volume_level: !lambda 'return std::to_string(lv_slider_get_value(id(sl_media_player_office_vol)) / 100.0);'
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 8
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "\U000F04C3"
-                        text_font: mdi_20
-                        width: 8%
-                    - label:
-                        text: "Bathroom"
-                        text_font: montserrat_20
-                        width: 47%
-                    - label:
-                        id: lbl_media_player_the_orphan_state
-                        text: "-"
-                        text_font: montserrat_14
-                        width: 40%
-                        text_align: right
-                    - label:
-                        id: lbl_media_player_the_orphan_title
-                        text: "-"
-                        text_font: montserrat_14
-                        width: 100%
-                        long_mode: scroll_circular
-                    - button:
-                        width: 22%
-                        height: 44
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.media_previous_track
-                                data:
-                                  entity_id: media_player.the_orphan
-                        widgets:
-                          - label:
-                              text: "\U000F04AE"
-                              text_font: mdi_28
-                              align: center
-                    - button:
-                        width: 22%
-                        height: 44
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.media_play_pause
-                                data:
-                                  entity_id: media_player.the_orphan
-                        widgets:
-                          - label:
-                              text: "\U000F040E"
-                              text_font: mdi_28
-                              align: center
-                    - button:
-                        width: 22%
-                        height: 44
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.media_next_track
-                                data:
-                                  entity_id: media_player.the_orphan
-                        widgets:
-                          - label:
-                              text: "\U000F04AD"
-                              text_font: mdi_28
-                              align: center
-                    - slider:
-                        id: sl_media_player_the_orphan_vol
-                        width: 90%
-                        min_value: 0
-                        max_value: 100
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.volume_set
-                                data:
-                                  entity_id: media_player.the_orphan
-                                  volume_level: !lambda 'return std::to_string(lv_slider_get_value(id(sl_media_player_the_orphan_vol)) / 100.0);'
-              - obj:
-                  width: 100%
-                  height: size_content
-                  pad_all: 8
-                  #pad_gap: 6
-                  layout:
-                    type: flex
-                    flex_flow: row_wrap
-                    flex_align_cross: center
-                  widgets:
-                    - label:
-                        text: "\U000F04C3"
-                        text_font: mdi_20
-                        width: 8%
-                    - label:
-                        text: "TV Room"
-                        text_font: montserrat_20
-                        width: 47%
-                    - label:
-                        id: lbl_media_player_tv_room_state
-                        text: "-"
-                        text_font: montserrat_14
-                        width: 40%
-                        text_align: right
-                    - label:
-                        id: lbl_media_player_tv_room_title
-                        text: "-"
-                        text_font: montserrat_14
-                        width: 100%
-                        long_mode: scroll_circular
-                    - button:
-                        width: 22%
-                        height: 44
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.media_previous_track
-                                data:
-                                  entity_id: media_player.tv_room
-                        widgets:
-                          - label:
-                              text: "\U000F04AE"
-                              text_font: mdi_28
-                              align: center
-                    - button:
-                        width: 22%
-                        height: 44
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.media_play_pause
-                                data:
-                                  entity_id: media_player.tv_room
-                        widgets:
-                          - label:
-                              text: "\U000F040E"
-                              text_font: mdi_28
-                              align: center
-                    - button:
-                        width: 22%
-                        height: 44
-                        on_click:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.media_next_track
-                                data:
-                                  entity_id: media_player.tv_room
-                        widgets:
-                          - label:
-                              text: "\U000F04AD"
-                              text_font: mdi_28
-                              align: center
-                    - slider:
-                        id: sl_media_player_tv_room_vol
-                        width: 90%
-                        min_value: 0
-                        max_value: 100
-                        on_release:
-                          then:
-                            - homeassistant.action:
-                                action: media_player.volume_set
-                                data:
-                                  entity_id: media_player.tv_room
-                                  volume_level: !lambda 'return std::to_string(lv_slider_get_value(id(sl_media_player_tv_room_vol)) / 100.0);'
-          - name: "\U000F050F"
-            pad_all: 8
-            #pad_gap: 6
-            layout:
-              type: flex
-              flex_flow: column
-            widgets:
-              - obj:
-                bg_opa: TRANSP
-                border_opa: TRANSP
-                width: 480
-                height: 460
-                align: TOP_LEFT
-                x: 0
-                y: 0
-                layout:
-                  type: GRID
-                  pad_row: 10
-                  pad_column: 10
-                  grid_columns: [FR(1), FR(1), FR(1), FR(1), FR(1), FR(1)]
-                  grid_rows: [FR(1), FR(1), FR(1), FR(1), FR(1), FR(1)]
-                widgets:
-                  - button:
-                      checkable: false
-                      grid_cell_row_pos: 0
-                      grid_cell_column_pos: 0
-                      grid_cell_x_align: STRETCH
-                      grid_cell_y_align: STRETCH
-                      grid_cell_row_span: 3
-                      grid_cell_column_span: 3
-                      bg_opa: 35%
-                      on_short_click:
-                        - homeassistant.action:
-                            action: cover.toggle
-                            data:
-                              entity_id: "cover.storen_bedroom"
-                      on_long_press:
-                        - homeassistant.action:
-                            action: cover.stop_cover
-                            data:
-                              entity_id: "cover.storen_bedroom"
-                      widgets:
-                        - label:
-                            id: shutter_widget_icon_0
-                            text_font: $icon_font
-                            align: center
-                            text: $blinds_open
-                        - label:
-                            id: shutter_widget_name_0
-                            text_font: label_font
-                            align: top_mid
-                            text: "-"
-                            long_mode: dot
-                            y: -5
-                        - label:
-                            id: shutter_widget_state_0
-                            text_font: $icon_font
-                            align: bottom_mid
-                            text: $blinds_closed
-                            long_mode: dot
-                            y: 5
-                  - button:
-                      checkable: false
-                      grid_cell_row_pos: 0
-                      grid_cell_column_pos: 3
-                      grid_cell_x_align: STRETCH
-                      grid_cell_y_align: STRETCH
-                      grid_cell_row_span: 3
-                      grid_cell_column_span: 3
-                      bg_opa: 35%
-                      on_short_click:
-                        - homeassistant.action:
-                            action: cover.toggle
-                            data:
-                              entity_id: "cover.living_room"
-                      on_long_press:
-                        - homeassistant.action:
-                            action: cover.stop_cover
-                            data:
-                              entity_id: "cover.living_room"
-                      widgets:
-                        - label:
-                            id: shutter_widget_icon_1
-                            text_font: $icon_font
-                            align: center
-                            text: $blinds_open
-                        - label:
-                            id: shutter_widget_name_1
-                            text_font: label_font
-                            align: top_mid
-                            text: "Living Room"
-                            long_mode: dot
-                            y: -5
-                        - label:
-                            id: shutter_widget_state_1
-                            text_font: icon_font
-                            align: bottom_mid
-                            text: $blinds_closed
-                            long_mode: dot
-                            y: 5
-                  - button:
-                      checkable: false
-                      grid_cell_row_pos: 3
-                      grid_cell_column_pos: 0
-                      grid_cell_x_align: STRETCH
-                      grid_cell_y_align: STRETCH
-                      grid_cell_row_span: 3
-                      grid_cell_column_span: 3
-                      bg_opa: 35%
-                      on_short_click:
-                        - homeassistant.action:
-                            action: cover.toggle_cover
-                            data:
-                              entity_id: "cover.tv_room"
-                      on_long_press:
-                        - homeassistant.action:
-                            action: cover.stop_cover
-                            data:
-                              entity_id: "cover.tv_room"
-                      on_swipe_up:
-                        - homeassistant.action:
-                            action: cover.open_cover
-                            data:
-                              entity_id: "cover.tv_room"
-                      on_swipe_down:
-                        - homeassistant.action:
-                            action: cover.close_cover
-                            data:
-                              entity_id: "cover.tv_room"
-                      widgets:
-                        - label:
-                            id: shutter_widget_icon_2
-                            text_font: $icon_font
-                            align: center
-                            text: $blinds_open
-                        - label:
-                            id: shutter_widget_name_2
-                            text_font: label_font
-                            align: top_mid
-                            text: "TV Room"
-                            long_mode: dot
-                            y: -5
-                        - label:
-                            id: shutter_widget_state_2
-                            text_font: $icon_font
-                            align: bottom_mid
-                            text: $blinds_closed
-                            long_mode: dot
-                            y: 5
-                  - button:
-                      checkable: false
-                      grid_cell_row_pos: 3
-                      grid_cell_column_pos: 3
-                      grid_cell_x_align: STRETCH
-                      grid_cell_y_align: STRETCH
-                      grid_cell_row_span: 3
-                      grid_cell_column_span: 3
-                      bg_opa: 35%
-                      on_short_click:
-                        - homeassistant.action:
-                            action: cover.toggle
-                            data:
-                              entity_id: "cover.storen_kitchen"
-                      on_long_press:
-                        - homeassistant.action:
-                            action: cover.stop_cover
-                            data:
-                              entity_id: "cover.storen_kitchen"
-                      on_swipe_up:
-                        - homeassistant.action:
-                            action: cover.open_cover
-                            data:
-                              entity_id: "cover.storen_kitchen"
-                      on_swipe_down:
-                        - homeassistant.action:
-                            action: cover.close_cover
-                            data:
-                              entity_id: "cover.storen_kitchen"
-                      widgets:
-                        - label:
-                            id: shutter_widget_icon_3
-                            text_font: $icon_font
-                            align: center
-                            text: $blinds_open
-                        - label:
-                            id: shutter_widget_name_3
-                            text_font: label_font
-                            align: top_mid
-                            text: "\U000F0730"
-                            long_mode: dot
-                            y: -5
-                        - label:
-                            id: shutter_widget_state_3
-                            text_font: $icon_font
-                            align: bottom_mid
-                            text: $blinds_closed 
-                            long_mode: dot
-                            y: 5
+                              id: shutter_widget_state_3
+                              text_font: $icon_font
+                              align: bottom_mid
+                              text: $blinds_closed 
+                              long_mode: dot
+                              y: 5
 
-   
-  
+    
+    
