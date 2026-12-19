@@ -1919,19 +1919,19 @@ lvgl:
                               id: shutter_widget_icon_0
                               text_font: $icon_font
                               align: center
-                              text: $blinds_open
+                              text: "$blinds_open"
                           - label:
                               id: shutter_widget_name_0
                               text_font: label_font
                               align: top_mid
-                              text: "-"
+                              text: "-xxx"
                               long_mode: dot
                               y: -5
                           - label:
                               id: shutter_widget_state_0
                               text_font: $icon_font
                               align: bottom_mid
-                              text: $blinds_closed
+                              text: "$blinds_closed"
                               long_mode: dot
                               y: 5
                     - button:
